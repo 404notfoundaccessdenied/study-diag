@@ -1,0 +1,1724 @@
+{
+ "nodes": [
+  {
+   "id": "la.matmul",
+   "name": "矩阵乘法、转置与内积/外积",
+   "desc": "矩阵乘法的维度规则；列向量 a、b 的 aᵀb 是标量（内积），abᵀ 是矩阵（外积）",
+   "prereqs": [],
+   "importance": "use",
+   "topic": "线性代数基础",
+   "origin": "foundation",
+   "sources": [],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "la.transpose",
+   "name": "转置的运算法则",
+   "desc": "(AB)ᵀ=BᵀAᵀ、(Ax)ᵀ=xᵀAᵀ、(Aᵀ)ᵀ=A；推导 Covmat(Ax+b)=AΣAᵀ 时每一步都要用",
+   "prereqs": [
+    "la.matmul"
+   ],
+   "importance": "use",
+   "topic": "线性代数基础",
+   "origin": "foundation",
+   "sources": [],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "la.sum_matrix",
+   "name": "求和式和矩阵乘法的互换",
+   "desc": "Z 的每一行是 zᵢᵀ 时，Σᵢ zᵢzᵢᵀ = ZᵀZ；Σᵢ(aᵀzᵢ)² = aᵀ(Σᵢ zᵢzᵢᵀ)a。把带 Σ 的公式写成不用循环的 numpy 代码就靠这一步",
+   "prereqs": [
+    "la.matmul",
+    "la.transpose",
+    "math.notation",
+    "np.matmul"
+   ],
+   "importance": "use",
+   "topic": "线性代数基础",
+   "origin": "foundation",
+   "sources": [],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "la.norm_orth",
+   "name": "向量的长度、单位向量与正交",
+   "desc": "‖u‖²=uᵀu，单位向量满足 uᵀu=1，两个向量正交表示 uᵢᵀuⱼ=0；重构误差 ‖r−p‖² 也是用这个算的",
+   "prereqs": [
+    "la.matmul"
+   ],
+   "importance": "use",
+   "topic": "线性代数基础",
+   "origin": "foundation",
+   "sources": [],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "la.basis",
+   "name": "线性组合、线性无关与基",
+   "desc": "向量可以写成一组基向量的线性组合；线性无关的向量个数就是秩；在单位正交基 U 下，x 的坐标是 Uᵀx，而且 x=U(Uᵀx)。PCA 本质上是换一组基",
+   "prereqs": [
+    "la.norm_orth"
+   ],
+   "importance": "use",
+   "topic": "线性代数基础",
+   "origin": "foundation",
+   "sources": [
+    "降维讲义 第 15 页"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "la.quadform",
+   "name": "二次型与（半）正定",
+   "desc": "vᵀMv 是一个标量；对称矩阵 M 若对所有 v 都有 vᵀMv≥0 就叫半正定，等价于它的特征值都 ≥0",
+   "prereqs": [
+    "la.matmul",
+    "la.eigen"
+   ],
+   "importance": "use",
+   "topic": "线性代数基础",
+   "origin": "foundation",
+   "sources": [],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "la.trace",
+   "name": "矩阵的迹 = 特征值之和",
+   "desc": "tr(M) 是对角线元素之和，也等于特征值之和；旋转不改变迹（tr(UᵀΣU)=tr(Σ)），所以协方差矩阵的特征值之和就是总方差",
+   "prereqs": [
+    "la.eigen"
+   ],
+   "importance": "use",
+   "topic": "线性代数基础",
+   "origin": "foundation",
+   "sources": [],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "la.projection",
+   "name": "向量投影",
+   "desc": "wᵀx 把数据点 x 投影到 w 定义的轴上；w 是单位向量时，结果就是 x 在这个方向上的坐标",
+   "prereqs": [
+    "la.matmul",
+    "la.norm_orth"
+   ],
+   "importance": "use",
+   "topic": "线性代数基础",
+   "origin": "material",
+   "sources": [
+    "降维讲义 第 12 页"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "la.transforms",
+   "name": "平移、缩放与旋转",
+   "desc": "平移是加常数向量，缩放是乘对角矩阵，旋转矩阵的行和列是两两正交的单位向量（UᵀU=I，所以 U⁻¹=Uᵀ），保持点间距离和到原点的距离",
+   "prereqs": [
+    "la.matmul",
+    "la.norm_orth"
+   ],
+   "importance": "use",
+   "topic": "线性代数基础",
+   "origin": "material",
+   "sources": [
+    "降维讲义 第 13–14 页",
+    "课件 06-02（数据变换） 第 4 页"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "la.eigen",
+   "name": "特征值与特征向量",
+   "desc": "满足 Mv=λv 的方向 v 经过矩阵作用后方向不变、只被拉伸 λ 倍",
+   "prereqs": [
+    "la.matmul"
+   ],
+   "importance": "use",
+   "topic": "线性代数基础",
+   "origin": "material",
+   "sources": [
+    "课件 06-02（数据变换） 第 5 页",
+    "降维讲义 第 16 页"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "la.sym_eig",
+   "name": "对称矩阵的特征分解（对角化）",
+   "desc": "d×d 对称矩阵 S 有 d 个两两正交的单位特征向量，组成正交矩阵 U，满足 SU=UΛ、UᵀSU=Λ，特征值按从大到小排列",
+   "prereqs": [
+    "la.eigen",
+    "la.transforms"
+   ],
+   "importance": "deep",
+   "topic": "线性代数基础",
+   "origin": "material",
+   "sources": [
+    "课件 06-02（数据变换） 第 5 页"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "la.svd",
+   "name": "奇异值分解（SVD）",
+   "desc": "任何 m×p 矩阵都能分解成 X = UΣVᵀ：U（m×m）和 V（p×p）是正交矩阵，Σ（m×p）是对角矩阵，对角线上的奇异值非负、从大到小排列；XᵀX = VΣᵀΣVᵀ，XXᵀ = UΣΣᵀUᵀ，所以 V 的列是 XᵀX 的特征向量，U 的列是 XXᵀ 的特征向量，奇异值是对应特征值的平方根。numpy：np.linalg.svd 返回 (U, s, Vh)，s 是一维数组，Vh 就是 Vᵀ",
+   "prereqs": [
+    "la.sym_eig"
+   ],
+   "importance": "use",
+   "topic": "线性代数基础",
+   "origin": "material",
+   "sources": [
+    "降维讲义 第 16 页",
+    "课件 07-01（SVD 与 NIPALS） 第 4 页",
+    "AML 教材 第6章 Low Rank Approximations.md（6.1）"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "la.lagrange",
+   "name": "拉格朗日乘子法（等式约束下求极值）",
+   "desc": "在约束 g(u)=0 下求 f(u) 的极值：令 L=f−λg 对 u 的导数为 0；PCA 推导里用它处理 ‖u‖=1，得到 2Σu−2λu=0",
+   "prereqs": [
+    "calc.vec_deriv"
+   ],
+   "importance": "use",
+   "topic": "微积分与优化基础",
+   "origin": "foundation",
+   "sources": [],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "calc.vec_deriv",
+   "name": "对向量求导（线性项和二次型）",
+   "desc": "∂(aᵀu)/∂u = a；M 对称时 ∂(uᵀMu)/∂u = 2Mu，特别地 ∂(uᵀu)/∂u = 2u",
+   "prereqs": [
+    "la.quadform"
+   ],
+   "importance": "use",
+   "topic": "微积分与优化基础",
+   "origin": "foundation",
+   "sources": [],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "hd.data_matrix",
+   "name": "数据矩阵与高维数据的表示",
+   "desc": "N 个样本、d 个特征组成 N×d 矩阵：每行是一个样本 xᵢ，每列是一个特征 x⁽ʲ⁾；可以用散点图矩阵两两查看特征",
+   "prereqs": [],
+   "importance": "use",
+   "topic": "高维数据的描述",
+   "origin": "material",
+   "sources": [
+    "课件 06-01（高维数据） 第 3、5–6 页"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "hd.mean",
+   "name": "均值向量与中心化",
+   "desc": "均值向量由每个特征各自的均值组成；每个样本减去均值（中心化）后，数据的均值为 0；numpy 里写成 X.mean(axis=0) 和 X - X.mean(axis=0)（广播）",
+   "prereqs": [
+    "hd.data_matrix",
+    "math.notation",
+    "np.reduction",
+    "np.broadcast"
+   ],
+   "importance": "use",
+   "topic": "高维数据的描述",
+   "origin": "material",
+   "sources": [
+    "课件 06-01（高维数据） 第 7 页",
+    "降维讲义 第 13 页"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "hd.cov",
+   "name": "协方差、方差与相关系数",
+   "desc": "cov({x},{y}) 衡量两个特征同时高于或低于各自均值的倾向（正负号的含义）；var({x})=cov({x},{x})；相关系数是 cov/(σxσy)",
+   "prereqs": [
+    "hd.mean"
+   ],
+   "importance": "use",
+   "topic": "高维数据的描述",
+   "origin": "material",
+   "sources": [
+    "课件 06-01（高维数据） 第 8、11 页"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "stat.linear_var",
+   "name": "一维数据平移、缩放后均值和方差的变化",
+   "desc": "mean(ax+b)=a·mean(x)+b，var(ax+b)=a²·var(x)，平移不改变方差；这是 AΣAᵀ 在一维时的特例",
+   "prereqs": [
+    "hd.cov"
+   ],
+   "importance": "use",
+   "topic": "高维数据的描述",
+   "origin": "foundation",
+   "sources": [],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "hd.covmat",
+   "name": "协方差矩阵",
+   "desc": "Σ = 1/N Σᵢ(xᵢ−μ)(xᵢ−μ)ᵀ 是 d×d 矩阵，Σᵢⱼ 是特征 i 和特征 j 的协方差，对角线是各特征的方差；代码里写成 (X−μ)ᵀ(X−μ)/N",
+   "prereqs": [
+    "hd.cov",
+    "la.sum_matrix"
+   ],
+   "importance": "deep",
+   "topic": "高维数据的描述",
+   "origin": "material",
+   "sources": [
+    "课件 06-01（高维数据） 第 9–11 页",
+    "降维讲义 第 23 页"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "hd.covmat_props",
+   "name": "协方差矩阵的性质：对称与半正定",
+   "desc": "Σ 对称（Σᵢⱼ=Σⱼᵢ）且半正定（特征值都 ≥0）；当不存在非零向量 a 使所有 aᵀ(xᵢ−μ)=0 时是正定的",
+   "prereqs": [
+    "hd.covmat",
+    "la.quadform"
+   ],
+   "importance": "use",
+   "topic": "高维数据的描述",
+   "origin": "material",
+   "sources": [
+    "课件 06-01（高维数据） 第 10 页"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "hd.curse",
+   "name": "维度灾难",
+   "desc": "维度 d 增大时点之间的距离变大、而且彼此距离趋于相近；估计均值和协方差需要更多数据，计算量也更大",
+   "prereqs": [
+    "hd.data_matrix"
+   ],
+   "importance": "aware",
+   "topic": "高维数据的描述",
+   "origin": "material",
+   "sources": [
+    "课件 06-01（高维数据） 第 4 页",
+    "降维讲义 第 42 页"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "tr.affine",
+   "name": "线性变换下均值和协方差的变化",
+   "desc": "mᵢ=Axᵢ+b 时，mean({m})=A·mean({x})+b，Covmat({m})=AΣAᵀ（平移不改变协方差），要能逐步推导",
+   "prereqs": [
+    "hd.covmat",
+    "la.transforms",
+    "la.transpose",
+    "stat.linear_var"
+   ],
+   "importance": "deep",
+   "topic": "数据变换",
+   "origin": "material",
+   "sources": [
+    "课件 06-02（数据变换） 第 4 页"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "tr.decorrelate",
+   "name": "用特征向量旋转数据，使协方差对角化",
+   "desc": "先中心化再乘 Uᵀ：rᵢ=Uᵀ(xᵢ−μ)，新数据均值为 0、协方差为 Λ，新特征之间互不相关，第 j 个新特征的方差是 λⱼ",
+   "prereqs": [
+    "tr.affine",
+    "la.sym_eig",
+    "hd.mean"
+   ],
+   "importance": "deep",
+   "topic": "数据变换",
+   "origin": "material",
+   "sources": [
+    "课件 06-02（数据变换） 第 6 页",
+    "课件 06-03（主成分分析） 第 3 页"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "pca.goal",
+   "name": "降维的目的和评价标准",
+   "desc": "降维用于压缩（省存储、检索更快）和可视化；“好”的降维可以指能重构原数据、保留判别特征，或保留邻域结构",
+   "prereqs": [],
+   "importance": "aware",
+   "topic": "主成分分析（PCA）",
+   "origin": "material",
+   "sources": [
+    "课件 06-03（主成分分析） 第 5 页",
+    "降维讲义 第 9–10 页"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "pca.varmax",
+   "name": "PCA 的方差最大化推导",
+   "desc": "投影后的方差 1/N Σᵢ(uᵀ(xᵢ−μ))² = uᵀΣu，在 ‖u‖=1 下最大化得到 Σu=λu：最优方向是最大特征值对应的特征向量，投影方差就等于这个特征值",
+   "prereqs": [
+    "hd.covmat",
+    "la.projection",
+    "la.sym_eig",
+    "la.quadform",
+    "la.lagrange"
+   ],
+   "importance": "deep",
+   "topic": "主成分分析（PCA）",
+   "origin": "material",
+   "sources": [
+    "降维讲义 第 20–22 页"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "pca.project",
+   "name": "保留前 s 个主成分做投影",
+   "desc": "特征值从大到小排，只保留前 s 个主成分上的坐标 wⱼ=uⱼᵀ(xᵢ−μ)，其余 d−s 个坐标置 0，得到低维表示 pᵢ",
+   "prereqs": [
+    "tr.decorrelate",
+    "la.basis",
+    "pca.goal"
+   ],
+   "importance": "deep",
+   "topic": "主成分分析（PCA）",
+   "origin": "material",
+   "sources": [
+    "课件 06-03（主成分分析） 第 4 页",
+    "降维讲义 第 28 页"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "pca.reconstruct",
+   "name": "PCA 重构（逆变换）",
+   "desc": "x̂ᵢ = Upᵢ + μ = Σⱼ₌₁ˢ [uⱼᵀ(xᵢ−μ)]uⱼ + μ：均值加上每个主成分方向乘以对应的坐标",
+   "prereqs": [
+    "pca.project"
+   ],
+   "importance": "deep",
+   "topic": "主成分分析（PCA）",
+   "origin": "material",
+   "sources": [
+    "课件 06-03（主成分分析） 第 7 页",
+    "降维讲义 第 29 页"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "pca.error",
+   "name": "重构误差 = 丢弃的特征值之和",
+   "desc": "平均重构误差 1/N Σᵢ‖rᵢ−pᵢ‖² = Σⱼ₌ₛ₊₁ᵈ λⱼ，相对误差是丢弃的特征值之和除以全部特征值之和；前 s 个主成分使均方误差最小",
+   "prereqs": [
+    "pca.reconstruct",
+    "la.trace"
+   ],
+   "importance": "deep",
+   "topic": "主成分分析（PCA）",
+   "origin": "material",
+   "sources": [
+    "课件 06-03（主成分分析） 第 6–7 页",
+    "降维讲义 第 24 页"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "pca.choose_s",
+   "name": "选择主成分个数",
+   "desc": "看特征值随序号衰减的曲线（找拐点）或累计解释方差比例，选 s 让相对误差足够小",
+   "prereqs": [
+    "pca.error"
+   ],
+   "importance": "use",
+   "topic": "主成分分析（PCA）",
+   "origin": "material",
+   "sources": [
+    "课件 06-03（主成分分析） 第 8、11 页",
+    "降维讲义 第 24 页"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "pca.code",
+   "name": "用 numpy 和 sklearn 实现 PCA",
+   "desc": "numpy：中心化 → 协方差矩阵 → np.linalg.eig（特征向量在返回矩阵的列上，不保证排序）；sklearn：PCA().fit / transform、components_（每行一个主成分）、explained_variance_、mean_，以及用前 c 个成分重构",
+   "prereqs": [
+    "pca.reconstruct",
+    "hd.covmat",
+    "np.linalg",
+    "np.indexing"
+   ],
+   "importance": "use",
+   "topic": "主成分分析（PCA）",
+   "origin": "material",
+   "sources": [
+    "降维讲义 第 23 页",
+    "课件 06-03（主成分分析） 第 11 页"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "pca.apps_limits",
+   "name": "PCA 的应用与局限",
+   "desc": "应用：eigenfaces、MNIST 二维可视化、作为 MDS / t-SNE 之前的预处理；局限：保留方差（最小均方误差）不等于重构看起来好，也不一定保留局部结构和判别信息",
+   "prereqs": [
+    "pca.varmax",
+    "pca.error"
+   ],
+   "importance": "use",
+   "topic": "主成分分析（PCA）",
+   "origin": "material",
+   "sources": [
+    "课件 06-03（主成分分析） 第 9–12 页",
+    "降维讲义 第 25–34、50 页"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "emb.mds",
+   "name": "多维尺度分析（MDS）与非度量 MDS",
+   "desc": "求新坐标 y，使两两距离尽量保持原来的距离；经典 MDS 用欧氏距离、有闭式解，结果主要受相距很远的点影响；非度量 MDS 只保持距离的大小顺序",
+   "prereqs": [
+    "pca.goal"
+   ],
+   "importance": "aware",
+   "topic": "非线性降维与嵌入",
+   "origin": "material",
+   "sources": [
+    "降维讲义 第 35–39 页"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "emb.isomap",
+   "name": "ISOMAP",
+   "desc": "先建 k 近邻图，用图上的最短路径（测地距离）代替欧氏距离，再做 MDS，可以展开弯曲的流形",
+   "prereqs": [
+    "emb.mds"
+   ],
+   "importance": "aware",
+   "topic": "非线性降维与嵌入",
+   "origin": "material",
+   "sources": [
+    "降维讲义 第 40 页"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "emb.tsne",
+   "name": "t-SNE",
+   "desc": "用 pᵢⱼ 表示原空间两点相近的概率、qᵢⱼ 表示新坐标里的相似度，用梯度下降最小化两者的 KL 散度，重点保留近邻关系；高维数据常先用 PCA 降到约 30 维",
+   "prereqs": [
+    "pca.goal",
+    "hd.curse"
+   ],
+   "importance": "aware",
+   "topic": "非线性降维与嵌入",
+   "origin": "material",
+   "sources": [
+    "降维讲义 第 41–42 页"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "emb.umap",
+   "name": "UMAP",
+   "desc": "假设数据均匀分布在局部连通的流形上，目标是保留局部结构，速度比较快；超参数包括邻居数、目标维度、近点间的间距、训练轮数",
+   "prereqs": [
+    "pca.goal"
+   ],
+   "importance": "aware",
+   "topic": "非线性降维与嵌入",
+   "origin": "material",
+   "sources": [
+    "降维讲义 第 45–48 页"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "math.notation",
+   "name": "数学记号：求和符号、下标与形状",
+   "desc": "Σᵢ 表示对下标 i 的所有取值求和（对样本向量求和时是按位置相加，结果仍是 d 维向量）；分清 N（样本数）和 d（特征数）、下标 i（第几个样本）和上标 (j)（第几个特征）；读公式前先标出每个符号的形状",
+   "prereqs": [
+    "hd.data_matrix"
+   ],
+   "importance": "use",
+   "topic": "线性代数基础",
+   "origin": "foundation",
+   "sources": [],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "np.shape",
+   "name": "数组的 shape、维度与 dtype",
+   "desc": "shape 是每个维度长度组成的元组，ndim = len(shape)；(3,)、(1,3)、(3,1) 是不同的数组；每索引掉一个维度，shape 就少一个数；dtype 是元素类型",
+   "prereqs": [],
+   "importance": "use",
+   "topic": "NumPy 基础",
+   "origin": "material",
+   "sources": [
+    "NumPy 入门（Array Attributes）",
+    "NumPy 作业（Prerequisites）"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "np.create",
+   "name": "创建数组",
+   "desc": "np.array、zeros、ones、full、eye、diag、arange（不含终点、指定步长）、linspace（含终点、指定个数）、random.rand / randn",
+   "prereqs": [
+    "np.shape"
+   ],
+   "importance": "use",
+   "topic": "NumPy 基础",
+   "origin": "material",
+   "sources": [
+    "NumPy 入门（Creating Numpy Arrays）"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "np.indexing",
+   "name": "基本索引与切片",
+   "desc": "X[i] 取第 i 行，X[:, j] 取第 j 列，X[i, j] 取一个元素；start:stop:step、负索引、::-1 反转；下标从 0 开始",
+   "prereqs": [
+    "np.shape"
+   ],
+   "importance": "use",
+   "topic": "NumPy 基础",
+   "origin": "material",
+   "sources": [
+    "NumPy 入门（Slicing）",
+    "NumPy 问答（basic indexing、Manipulating Tensor data）"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "np.adv_indexing",
+   "name": "整数数组索引、布尔索引与排序",
+   "desc": "X[order] 按下标数组重排（如打乱数据集），X[mask] 只保留 True 的行，np.where 按条件取值，np.sort / np.argsort 排序并按另一个数组的顺序重排",
+   "prereqs": [
+    "np.indexing",
+    "np.elementwise"
+   ],
+   "importance": "use",
+   "topic": "NumPy 基础",
+   "origin": "material",
+   "sources": [
+    "NumPy 问答（advanced indexing 1/2、Arg sort、Selective Sum of Squares）"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "np.reshape",
+   "name": "reshape、增加维度与转置",
+   "desc": "reshape 只改变看数据的方式、不复制数据，-1 自动推算；None / np.newaxis 插入长度为 1 的维度；.T / transpose 是行列互换，和 reshape 不是一回事",
+   "prereqs": [
+    "np.shape"
+   ],
+   "importance": "use",
+   "topic": "NumPy 基础",
+   "origin": "material",
+   "sources": [
+    "NumPy 入门（Array Operations）",
+    "NumPy 问答（reshape(-1, 1)、newaxis、transpose）",
+    "NumPy 作业（Prerequisites）"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "np.elementwise",
+   "name": "逐元素运算与函数",
+   "desc": "+ - * / ** 和比较运算都是逐元素的；np.exp、np.log、np.sin 等逐元素作用；比较得到布尔数组，astype 可转成 0/1",
+   "prereqs": [
+    "np.shape"
+   ],
+   "importance": "use",
+   "topic": "NumPy 基础",
+   "origin": "material",
+   "sources": [
+    "NumPy 入门（elementwise functions、Type casting）",
+    "NumPy 问答（Basic Operations、Element-wise Array Functions）"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "np.broadcast",
+   "name": "广播规则",
+   "desc": "从最右边的维度开始对齐，每一维要么相等、要么其中一个是 1（缺的维度当作 1）；(N,d) − (d,) 是每一行减同一个向量；用 reshape(-1, 1) 变成列向量就能按行缩放",
+   "prereqs": [
+    "np.elementwise",
+    "np.reshape"
+   ],
+   "importance": "use",
+   "topic": "NumPy 基础",
+   "origin": "material",
+   "sources": [
+    "NumPy 入门（Broadcasting）",
+    "NumPy 问答（diag_left_mult、matrix_manipulate_1、subtract_geom_mean）",
+    "NumPy 作业（Task 3 提示）"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "np.reduction",
+   "name": "归约函数与 axis",
+   "desc": "sum、mean、std、var、min、max、argmax、all、any 都可以指定 axis：axis=N 就是把第 N 维压掉（(N,d) 的数组 axis=0 得到 d 个值）；布尔数组的 mean 就是 True 的比例，可用来算准确率",
+   "prereqs": [
+    "np.shape",
+    "np.elementwise"
+   ],
+   "importance": "use",
+   "topic": "NumPy 基础",
+   "origin": "material",
+   "sources": [
+    "NumPy 入门（Reduction Functions）",
+    "NumPy 作业（Task 3 simple_acc）"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "np.matmul",
+   "name": "@ 矩阵乘法和 * 逐元素乘法的区别",
+   "desc": "A @ B 是矩阵乘法，要求 (m,k)@(k,n) 得到 (m,n)，a.dot(b) 等价；A * B 是逐元素相乘，按广播规则对齐；np.diag(a) @ A 和 a.reshape(-1, 1) * A 结果相同",
+   "prereqs": [
+    "np.elementwise",
+    "la.matmul"
+   ],
+   "importance": "use",
+   "topic": "NumPy 基础",
+   "origin": "material",
+   "sources": [
+    "NumPy 入门（matrix operations）",
+    "NumPy 问答（diag_left_mult、Tricks）"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "np.combine",
+   "name": "拼接与堆叠",
+   "desc": "np.concatenate 沿已有的某个 axis 拼接（只改变那一维的长度）；vstack / hstack；要叠成新的一维，先用 newaxis 加维度再拼",
+   "prereqs": [
+    "np.reshape"
+   ],
+   "importance": "aware",
+   "topic": "NumPy 基础",
+   "origin": "material",
+   "sources": [
+    "NumPy 入门（Concatenating arrays）",
+    "NumPy 问答（Array Stack、newaxis 笔记）"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "np.vectorize",
+   "name": "向量化：用数组运算代替 for 循环",
+   "desc": "把逐个元素的循环改写成整体数组运算：阈值批量预测、用广播一次比较多个阈值、错位切片相加、用 a @ b 一次算出混淆矩阵；代码更快也更短",
+   "prereqs": [
+    "np.broadcast",
+    "np.reduction",
+    "np.adv_indexing"
+   ],
+   "importance": "use",
+   "topic": "NumPy 基础",
+   "origin": "material",
+   "sources": [
+    "NumPy 作业（Learning Objectives、Task 1–6）",
+    "NumPy 问答（Adjacent Summations）"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "np.linalg",
+   "name": "np.linalg 常用函数",
+   "desc": "np.linalg.inv 求逆、np.linalg.norm(…, axis=1) 求每行的长度（到中心的距离）、np.linalg.svd 奇异值分解、np.linalg.eig / eigh 特征分解（PCA 要用）",
+   "prereqs": [
+    "np.matmul"
+   ],
+   "importance": "use",
+   "topic": "NumPy 基础",
+   "origin": "material",
+   "sources": [
+    "NumPy 入门（Matrix inversion、SVD）",
+    "NumPy 问答（Boolean indexing 2）"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "np.float",
+   "name": "浮点数精度",
+   "desc": "浮点运算有舍入误差，不要用 == 判断两个浮点数相等，改用 np.allclose / np.isclose；很大的数加很小的数时，小数会被吞掉",
+   "prereqs": [],
+   "importance": "aware",
+   "topic": "NumPy 基础",
+   "origin": "material",
+   "sources": [
+    "NumPy 问答（floating point operation）"
+   ],
+   "added": "2026-10-13"
+  },
+  {
+   "id": "svd.pca",
+   "name": "用 SVD 求主成分（SVD 与 PCA 的关系）",
+   "desc": "数据中心化后 X = USVᵀ：XᵀX 对称，且 XᵀX = VS²Vᵀ，所以 Σ = XᵀX/N = V(S²/N)Vᵀ，即 ΣV = V(S²/N)：主成分就是 V 的列（Vᵀ 的行），特征值 Λ = S²/N（每个主成分上的方差）。不用先算协方差矩阵；容易把 V 和 Vᵀ 弄混",
+   "prereqs": [
+    "la.svd",
+    "hd.covmat",
+    "la.sym_eig"
+   ],
+   "importance": "use",
+   "topic": "SVD 与低秩近似",
+   "origin": "material",
+   "sources": [
+    "课件 07-01（SVD 与 NIPALS） 第 3–5 页",
+    "AML 教材 第6章 Low Rank Approximations.md（6.1.1）"
+   ],
+   "added": "2026-10-22"
+  },
+  {
+   "id": "svd.lowrank",
+   "name": "SVD 低秩近似",
+   "desc": "只保留前 s 个奇异值（其余置 0）得到 Xₛ = UΣₛVᵀ = UₛΣₛVₛᵀ，它的秩是 s，并且在所有秩为 s 的矩阵里离 X 最近（Frobenius 范数，即所有元素差的平方和最小）；Uₛ 是 U 的前 s 列，Vₛᵀ 是 Vᵀ 的前 s 行",
+   "prereqs": [
+    "la.svd"
+   ],
+   "importance": "use",
+   "topic": "SVD 与低秩近似",
+   "origin": "material",
+   "sources": [
+    "AML 教材 第6章 Low Rank Approximations.md（6.1.2）",
+    "课件 07-02（主坐标分析） 第 5 页"
+   ],
+   "added": "2026-10-22"
+  },
+  {
+   "id": "svd.smooth",
+   "name": "用低秩近似平滑噪声和填补缺失值",
+   "desc": "低秩近似相当于把数据投影到低维空间，能平滑噪声（例如稀少事件的计数）；真实矩阵秩很低时（例如用户 × 电影评分），可以用低秩近似估计缺失的元素",
+   "prereqs": [
+    "svd.lowrank"
+   ],
+   "importance": "aware",
+   "topic": "SVD 与低秩近似",
+   "origin": "material",
+   "sources": [
+    "AML 教材 第6章 Low Rank Approximations.md（6.1.3）"
+   ],
+   "added": "2026-10-22"
+  },
+  {
+   "id": "svd.lsa",
+   "name": "潜在语义分析（LSA）、余弦相似度与 TF-IDF",
+   "desc": "文档用词频向量表示（bag-of-words），排成文档-词矩阵；对它做低秩近似能平滑词频（car 和 auto 互相“渗透”），得到文档和词的低维表示（词嵌入）；文档相似度用单位化后的内积（余弦相似度）；TF-IDF 用 cᵢⱼ·log(N/Nᵢ) 降低常见词的权重",
+   "prereqs": [
+    "svd.lowrank",
+    "la.norm_orth"
+   ],
+   "importance": "aware",
+   "topic": "SVD 与低秩近似",
+   "origin": "material",
+   "sources": [
+    "AML 教材 第6章 Low Rank Approximations.md（6.3）"
+   ],
+   "added": "2026-10-22"
+  },
+  {
+   "id": "nipals.algo",
+   "name": "NIPALS：迭代求前几个主成分",
+   "desc": "（数据先中心化）找 w（N 维）和单位向量 u（d 维），让 wuᵀ 最接近 X，即最小化 Frobenius 范数 ‖X − wuᵀ‖² = Σᵢⱼ(xᵢⱼ − wᵢuⱼ)²；令两个梯度 (X − wuᵀ)u 和 (Xᵀ − uwᵀ)w 为 0，交替更新 ŵ = Xu/(uᵀu)、û = Xᵀŵ/(ŵᵀŵ)，再把 u 缩放成单位长度、w 乘以同一个倍数；u⁽⁰⁾ 随机初始化（教材用 X 的某一行），直到 u 不再变化；求下一个主成分时对 X⁽¹⁾ = X − wuᵀ 重复，低秩表示 x̂ᵢᵀ = Σⱼ wᵢⱼuⱼᵀ。结果是部分 SVD：uᵀ 是 Vᵀ 的第一行，w/‖w‖ 是 U 的第一列，‖w‖ 是最大奇异值",
+   "prereqs": [
+    "svd.pca",
+    "la.norm_orth"
+   ],
+   "importance": "use",
+   "topic": "SVD 与低秩近似",
+   "origin": "material",
+   "sources": [
+    "课件 07-01（SVD 与 NIPALS） 第 6–8 页",
+    "AML 教材 第5章 5.1.5–5.1.6 NIPALS.md",
+    "AML 教材 第6章 Low Rank Approximations.md（6.1.1）"
+   ],
+   "added": "2026-10-22"
+  },
+  {
+   "id": "nipals.when",
+   "name": "NIPALS 的优势与局限",
+   "desc": "优势：不用构造 d×d 的协方差矩阵，适合维度很高、只需要前几个主成分的情况；能处理缺失值（把更新写成求和，跳过缺失的 (i, j)）；能平滑高斯噪声，也可能平滑计数噪声。局限：求的主成分越多，数值误差累积越严重，要很多成分时应该用现成的数值库",
+   "prereqs": [
+    "nipals.algo",
+    "hd.curse"
+   ],
+   "importance": "aware",
+   "topic": "SVD 与低秩近似",
+   "origin": "material",
+   "sources": [
+    "课件 07-01（SVD 与 NIPALS） 第 9 页",
+    "AML 教材 第5章 5.1.5–5.1.6 NIPALS.md",
+    "AML 教材 第6章 Low Rank Approximations.md（6.1.1、6.1.3）"
+   ],
+   "added": "2026-10-22"
+  },
+  {
+   "id": "pcoa.gram",
+   "name": "从平方距离矩阵得到内积矩阵",
+   "desc": "平方距离 Dᵢⱼ = (xᵢ − xⱼ)ᵀ(xᵢ − xⱼ) = xᵢ·xᵢ − 2xᵢ·xⱼ + xⱼ·xⱼ；平移不改变距离，所以可以假设数据均值为 0；用中心化矩阵 A = I − (1/N)𝟏𝟏ᵀ（N×N），得到 −½·A D Aᵀ = XXᵀ（N×N，各点两两内积）。要让新坐标的距离 D(Y) 接近 D(X)，只要让 YYᵀ 接近 XXᵀ。课件写法带负号是对的，教材 Procedure 6.2 漏了负号",
+   "prereqs": [
+    "la.matmul",
+    "hd.mean",
+    "la.norm_orth"
+   ],
+   "importance": "use",
+   "topic": "主坐标分析（PCoA）",
+   "origin": "material",
+   "sources": [
+    "课件 07-02（主坐标分析） 第 4 页",
+    "AML 教材 第6章 Low Rank Approximations.md（6.2.1、Procedure 6.2、习题 6.2）"
+   ],
+   "added": "2026-10-22"
+  },
+  {
+   "id": "pcoa.procedure",
+   "name": "主坐标分析（PCoA）的步骤",
+   "desc": "只需要距离矩阵 D，不需要原始数据：W = −½·A D Aᵀ = XXᵀ = US²Uᵀ，对 W 做特征分解 WU = UΛ，特征值从大到小排序，S = Λ^(1/2)；取前 r 个，Y = UᵣSᵣ（N×r），每行是一个点的低维坐标（推导：XᵣXᵣᵀ = UᵣSᵣ(UᵣSᵣ)ᵀ = YYᵀ）。结果只确定到旋转和翻转。numpy 的 eigh 返回升序，要反过来排",
+   "prereqs": [
+    "pcoa.gram",
+    "la.sym_eig",
+    "svd.lowrank"
+   ],
+   "importance": "use",
+   "topic": "主坐标分析（PCoA）",
+   "origin": "material",
+   "sources": [
+    "课件 07-02（主坐标分析） 第 5–6 页",
+    "AML 教材 第6章 Low Rank Approximations.md（6.2.2、Procedure 6.2、习题 6.3）"
+   ],
+   "added": "2026-10-22"
+  },
+  {
+   "id": "pcoa.apps",
+   "name": "PCoA 的用途：只有距离时画地图",
+   "desc": "把高维数据或只有距离表的数据画成 2–3 维图，目标是保持距离的比例：看数据之间的关系、发现成团的结构和规律；只知道两两距离时也能画（城市距离画地图、问卷相似度画食物地图）；PCoA 就是经典 MDS，降维会带来一些失真，更复杂的 MDS 换用别的失真惩罚",
+   "prereqs": [
+    "pcoa.procedure",
+    "emb.mds"
+   ],
+   "importance": "use",
+   "topic": "主坐标分析（PCoA）",
+   "origin": "material",
+   "sources": [
+    "课件 07-02（主坐标分析） 第 3、7 页",
+    "AML 教材 第6章 Low Rank Approximations.md（6.2.3）"
+   ],
+   "added": "2026-10-22"
+  },
+  {
+   "id": "cca.goal",
+   "name": "CCA 的目标：两组特征之间相关性最大的投影",
+   "desc": "数据是成对的 (xᵢ, yᵢ)（如图片和它的文字描述），把 x 投影到 u、y 投影到 v，求让 corr(uᵀx, vᵀy) 最大的 u、v；不能直接对拼起来的 [x, y] 做 PCA，因为 PCA 只看方差，会被尺度大的一组主导。应用：图文互相检索（在 CCA 空间里找最近邻）、视频片段与字幕、加速度信号与活动描述",
+   "prereqs": [
+    "hd.cov",
+    "la.projection"
+   ],
+   "importance": "use",
+   "topic": "典型相关分析（CCA）",
+   "origin": "material",
+   "sources": [
+    "课件 07-03（典型相关分析） 第 3–4 页",
+    "AML 教材 第7章 Canonical Correlation Analysis.md（引言、7.1、7.2）"
+   ],
+   "added": "2026-10-22"
+  },
+  {
+   "id": "cca.solve",
+   "name": "CCA 的求解：分块协方差与特征向量",
+   "desc": "协方差矩阵分块 Σ = [[Σxx, Σxy], [Σyx, Σyy]]；corr = uᵀΣxy v / (√(uᵀΣxx u)·√(vᵀΣyy v))；固定分母、用拉格朗日乘子法，得到 u 是 Σxx⁻¹ Σxy Σyy⁻¹ Σxyᵀ 的特征向量、v 是 Σyy⁻¹ Σxyᵀ Σxx⁻¹ Σxy 的特征向量，典型相关系数 = √(λ₁λ₂)；按特征值从大到小排列，共 min(dx, dy) 对方向（典型变量）",
+   "prereqs": [
+    "cca.goal",
+    "hd.covmat",
+    "la.lagrange",
+    "la.eigen",
+    "la.quadform"
+   ],
+   "importance": "use",
+   "topic": "典型相关分析（CCA）",
+   "origin": "material",
+   "sources": [
+    "课件 07-03（典型相关分析） 第 5–6 页",
+    "AML 教材 第7章 Canonical Correlation Analysis.md（7.1、Procedure 7.1）"
+   ],
+   "added": "2026-10-22"
+  },
+  {
+   "id": "cca.significance",
+   "name": "CCA 可能误导：Wilks' λ 与置换检验",
+   "desc": "目标函数是比值，方差很小的方向会让分母很小，凭空得到很大的相关系数（例：反照率和明暗本应无关，却算出 0.9 以上）；检验方法：Wilks' λ Λ(r) = Πᵢ₌₁ʳ(1 − ρᵢ²)，把 y 随机打乱很多次，看有多大比例的打乱数据 Λ(r) 比真实数据更小，比例小才说明相关是真的",
+   "prereqs": [
+    "cca.solve"
+   ],
+   "importance": "use",
+   "topic": "典型相关分析（CCA）",
+   "origin": "material",
+   "sources": [
+    "课件 07-03（典型相关分析） 第 7 页",
+    "AML 教材 第7章 Canonical Correlation Analysis.md（7.3）"
+   ],
+   "added": "2026-10-22"
+  },
+  {
+   "id": "prob.bayes_theorem",
+   "name": "贝叶斯定理",
+   "desc": "P(B|A) = P(A|B)P(B)/P(A)；P(A|B)P(B) = P(A∩B)。用在参数估计时：B 是要估计的参数（模型），A 是观测到的样本，P(B|A) 叫后验，P(A|B) 是给定模型时样本出现的概率（似然），P(B) 叫先验，P(A) 是归一化常数",
+   "prereqs": [],
+   "importance": "use",
+   "topic": "概率：贝叶斯统计与 MAP",
+   "origin": "material",
+   "sources": [
+    "概率讲义（贝叶斯统计） 第 252、268 页"
+   ],
+   "added": "2026-10-22"
+  },
+  {
+   "id": "prob.mle",
+   "name": "最大似然估计（MLE）",
+   "desc": "选让观测数据出现概率最大的模型：最大化 P(Data|Model)。独立同分布时似然 L(θ; x) = Πᵢ p(xᵢ|θ)，取 log 变成求和再求导。结论：伯努利 p̂ = Σxᵢ/n（正面比例）；高斯 μ̂ = 样本均值、σ̂² = (1/n)Σ(xᵢ − μ̂)²；线性回归假设误差是高斯分布时，最大化似然等价于最小化平方误差（最小二乘）",
+   "prereqs": [],
+   "importance": "use",
+   "topic": "概率：贝叶斯统计与 MAP",
+   "origin": "material",
+   "sources": [
+    "概率讲义（贝叶斯统计） 第 188–246 页（W3 Lesson 2 上半）"
+   ],
+   "added": "2026-10-22"
+  },
+  {
+   "id": "prob.freq_vs_bayes",
+   "name": "频率学派与贝叶斯学派",
+   "desc": "频率学派：概率是事件长期发生的频率，核心是似然，目标是找最可能产生数据的模型（抛 10 次 8 次正面 → p = 0.8，即 MLE）。贝叶斯学派：概率是相信的程度，核心是先验，目标是根据观测更新先验（p 仍可取 0 到 1，但随着数据越来越集中在 0.8 附近）",
+   "prereqs": [
+    "prob.mle",
+    "prob.bayes_theorem"
+   ],
+   "importance": "use",
+   "topic": "概率：贝叶斯统计与 MAP",
+   "origin": "material",
+   "sources": [
+    "概率讲义（贝叶斯统计） 第 247–251 页"
+   ],
+   "added": "2026-10-22"
+  },
+  {
+   "id": "prob.posterior",
+   "name": "先验、似然与后验：贝叶斯更新",
+   "desc": "把参数 Θ 看成随机变量。先验 f_Θ(θ)：没有任何信息时用均匀分布 Uniform(0,1)；似然 p(x|θ)：如 10 次抛硬币 8 次正面为 θ⁸(1 − θ)²；后验 f_Θ|X(θ) = p(x|θ)·f_Θ(θ) / p(x) ∝ 似然 × 先验，p(x) 只是归一化常数",
+   "prereqs": [
+    "prob.bayes_theorem",
+    "prob.freq_vs_bayes"
+   ],
+   "importance": "use",
+   "topic": "概率：贝叶斯统计与 MAP",
+   "origin": "material",
+   "sources": [
+    "概率讲义（贝叶斯统计） 第 252–255 页"
+   ],
+   "added": "2026-10-22"
+  },
+  {
+   "id": "prob.map",
+   "name": "最大后验估计（MAP）",
+   "desc": "θ̂ = argmax_θ f_Θ|X(θ) = argmax_θ p(x|θ)·f_Θ(θ)，即最大化 P(data|model)·P(model)；和 MLE 的区别是多乘了先验。先验没有信息（均匀分布）时，MAP = MLE",
+   "prereqs": [
+    "prob.posterior",
+    "prob.mle"
+   ],
+   "importance": "use",
+   "topic": "概率：贝叶斯统计与 MAP",
+   "origin": "material",
+   "sources": [
+    "概率讲义（贝叶斯统计） 第 256 页"
+   ],
+   "added": "2026-10-22"
+  },
+  {
+   "id": "prob.map_reg",
+   "name": "MAP 与正则化：L2 正则 = 高斯先验",
+   "desc": "多项式回归中复杂模型（系数大）更贴合数据但容易过拟合；正则化误差 = log-loss + λ(a₁² + … + aₙ²)。贝叶斯解释：误差服从高斯 → P(Data|Model) 取 log 得 −½Σdᵢ²；系数先验 aᵢ ~ N(0, 1) → P(Model) 取 log 得 −½Σaᵢ²；最大化两者之积等价于最小化 Σdᵢ² + Σaᵢ²，即 L2 正则（ridge）。补充（课件未讲）：L1 正则（lasso）对应拉普拉斯先验",
+   "prereqs": [
+    "prob.map"
+   ],
+   "importance": "deep",
+   "topic": "概率：贝叶斯统计与 MAP",
+   "origin": "material",
+   "sources": [
+    "概率讲义（贝叶斯统计） 第 257–277 页"
+   ],
+   "added": "2026-10-22"
+  },
+  {
+   "id": "calc.partial",
+   "name": "偏导数与梯度",
+   "desc": "多元函数 f(x₁,…,xₙ) 对 xᵢ 的偏导数：把其他变量当常数，只对 xᵢ 求导。例 f = x₁²x₂ + x₁x₂³：∂f/∂x₁ = 2x₁x₂ + x₂³，∂f/∂x₂ = x₁² + 3x₁x₂²。把所有偏导数排成一行就是梯度 ∇ₓf = [∂f/∂x₁ … ∂f/∂xₙ]（1×n 行向量）",
+   "prereqs": [],
+   "importance": "use",
+   "topic": "微积分与优化基础",
+   "origin": "material",
+   "sources": [
+    "MML 教材 第 152–153 页（书页码 146–147）",
+    "CS224N 第 3 讲课件 第 13 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "calc.jacobian_identities",
+   "name": "常用的雅可比矩阵（神经网络推导用）",
+   "desc": "z = Wx：∂z/∂x = W；z = Wx + b：∂z/∂b = I；h = f(z) 逐元素作用：∂h/∂z = diag(f′(z))，乘它等于逐元素乘 f′(z)（ReLU 时就是乘 𝟙[z > 0]）；∂(uᵀh)/∂u = hᵀ。损失 J 对矩阵 W 求导时，按“梯度和参数同形状”的约定，δ = ∂J/∂z 时 ∂J/∂W = δᵀxᵀ（外积），形状和 W 相同。课件里的 J_{o;u}、J_{o;θ} 落到具体层就是这些",
+   "prereqs": [
+    "nn.jacobian"
+   ],
+   "importance": "use",
+   "topic": "微积分与优化基础",
+   "origin": "material",
+   "sources": [
+    "Stanford 梯度推导讲义 第 2–4 页",
+    "CS224N 第 3 讲课件 第 20、24、46 页",
+    "MML 教材 第 159 页（书页码 153）"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "prob.cross_entropy",
+   "name": "多类别分布与交叉熵",
+   "desc": "C 类的类别分布：标签用 one-hot 向量 y，模型给出各类概率 s，则 p(y|x) = Πⱼ sⱼ^{yⱼ}；取负对数得 −Σⱼ yⱼ log sⱼ，因为 y 只有真实类别那一位是 1，结果就是 −log s_真实类。这正是交叉熵 H(p, q) = −Σ_c p(c) log q(c) 在 p 为 one-hot 时的形式，所以“最大化正确类的概率”=“最小化负对数似然”=“最小化交叉熵”",
+   "prereqs": [
+    "prob.mle",
+    "calc.exp_log"
+   ],
+   "importance": "deep",
+   "topic": "概率：贝叶斯统计与 MAP",
+   "origin": "material",
+   "sources": [
+    "CS224N 第 3 讲课件 第 6 页",
+    "课件 12-03（训练简单神经网络） 第 4 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "math.indicator",
+   "name": "记号：指示函数与取整",
+   "desc": "指示函数 𝟙[条件]：条件成立为 1，否则为 0，例如 𝟙[u = v]、𝟙[o > 0]。向上取整 ⌈x⌉（不小于 x 的最小整数，⌈7/2⌉ = 4），向下取整 ⌊x⌋（不大于 x 的最大整数，⌊7/2⌋ = 3）；步长和池化的输出尺寸公式里会用到",
+   "prereqs": [],
+   "importance": "aware",
+   "topic": "线性代数基础",
+   "origin": "material",
+   "sources": [
+    "课件 12-03（训练简单神经网络） 第 7–8 页",
+    "课件 13-02（图像卷积） 第 9 页",
+    "课件 13-03（卷积层） 第 7 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "calc.chain_rule",
+   "name": "链式法则（复合函数求导）",
+   "desc": "一元：(g(f(x)))′ = g′(f(x))·f′(x)，例 (2x+1)⁴ 的导数 = 4(2x+1)³·2。多元：f 通过 x₁(t)、x₂(t) 依赖 t 时，df/dt = (∂f/∂x₁)(∂x₁/∂t) + (∂f/∂x₂)(∂x₂/∂t)，即每条路径的导数相乘、各条路径相加（在计算图里叫“分叉处梯度相加”）",
+   "prereqs": [
+    "calc.partial"
+   ],
+   "importance": "use",
+   "topic": "微积分与优化基础",
+   "origin": "material",
+   "sources": [
+    "MML 教材 第 151–152 页（书页码 145–146）",
+    "MML 教材 第 154 页（书页码 148）",
+    "CS224N 第 3 讲课件 第 15、70 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "calc.exp_log",
+   "name": "指数与对数的运算和求导",
+   "desc": "log(a/b) = log a − log b，log eᵃ = a；(eˣ)′ = eˣ，(log x)′ = 1/x；机器学习里 log 默认是自然对数。softmax 和交叉熵的推导全靠这几条",
+   "prereqs": [],
+   "importance": "use",
+   "topic": "微积分与优化基础",
+   "origin": "foundation",
+   "sources": [],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "calc.grad_descent",
+   "name": "梯度与梯度下降",
+   "desc": "梯度 ∇f 指向 f 增长最快的方向；梯度下降每步沿负梯度走一小步：θ ← θ − η∇f(θ)，η 是步长（学习率）。只能保证走向局部最低点",
+   "prereqs": [
+    "calc.partial",
+    "calc.vec_deriv"
+   ],
+   "importance": "use",
+   "topic": "微积分与优化基础",
+   "origin": "material",
+   "sources": [
+    "CS224N 第 3 讲课件 第 9 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "la.hyperplane",
+   "name": "超平面与点到超平面的距离",
+   "desc": "wᵀx + b = 0 是一个超平面（二维里是一条直线）；wᵀx + b 的正负表示点在哪一侧，(wᵀx + b)/‖w‖ 是带符号的距离，所以 wᵀx + b 的大小随点离平面的距离增大",
+   "prereqs": [
+    "la.matmul",
+    "la.norm_orth"
+   ],
+   "importance": "use",
+   "topic": "线性代数基础",
+   "origin": "foundation",
+   "sources": [],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "nn.overview",
+   "name": "神经网络的结构与适用场景",
+   "desc": "神经网络是由单元（节点）组成的网络：边带权重，单元按层排列；做分类时每个输入特征对应一个输入、每个类别对应一个输出，用随机梯度下降训练。适合数据量大、特征多、难以人工设计好特征的问题；训练计算量大、调参靠经验。实现上用 GPU 和深度学习框架（描述层、连接、梯度，自动映射到硬件）",
+   "prereqs": [],
+   "importance": "aware",
+   "topic": "神经网络基础",
+   "origin": "material",
+   "sources": [
+    "课件 12-01（深度神经网络 I） 第 4–6 页",
+    "课件 12-05（反向传播） 第 10 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "nn.unit",
+   "name": "神经元单元：线性部分 + 激活函数",
+   "desc": "一个单元的输入是向量 x，参数是权重向量 w 和标量偏置 b；先算线性部分 u = Σᵢ wᵢxᵢ + b = wᵀx + b，再经过激活函数 F(u) 得到输出",
+   "prereqs": [
+    "la.matmul"
+   ],
+   "importance": "use",
+   "topic": "神经网络基础",
+   "origin": "material",
+   "sources": [
+    "课件 12-02（简单神经网络分类器） 第 3 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "nn.relu",
+   "name": "ReLU 激活函数及其几何含义",
+   "desc": "ReLU：F(u) = max(0, u)。几何上：点在超平面 wᵀx + b = 0 的一侧时输出 0，在另一侧时输出 u，并随离平面的距离增大而增大。ReLU 的导数在 u > 0 时为 1，u < 0 时为 0",
+   "prereqs": [
+    "nn.unit",
+    "la.hyperplane"
+   ],
+   "importance": "deep",
+   "topic": "神经网络基础",
+   "origin": "material",
+   "sources": [
+    "课件 12-02（简单神经网络分类器） 第 3 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "nn.softmax",
+   "name": "softmax：把输出变成类别概率",
+   "desc": "C 个输出 o = (o₁,…,o_C)，s(o)ⱼ = e^{oⱼ} / Σₖ e^{oₖ}：每项在 0 到 1 之间、加起来等于 1，oⱼ 越大 sⱼ 越大；所有 oⱼ 相等时每类概率都是 1/C。标签写成 one-hot 向量 yᵢ（真实类别那一位是 1，其余为 0），p(yⱼ = 1 | xᵢ) = sⱼ(o(xᵢ))",
+   "prereqs": [
+    "nn.unit",
+    "calc.exp_log"
+   ],
+   "importance": "deep",
+   "topic": "神经网络基础",
+   "origin": "material",
+   "sources": [
+    "课件 12-02（简单神经网络分类器） 第 4 页",
+    "课件 12-03（训练简单神经网络） 第 3 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "nn.simple_clf",
+   "name": "简单神经网络分类器与分类区域",
+   "desc": "每个类别一个 ReLU 单元，再接 softmax。两类（×、O）例子：只有 u₁ > 0 的区域判为 ×，只有 u₂ > 0 的区域判为 O；两者都 > 0 的区域按谁更大分成两半；两者都为 0 的区域 s₁ = s₂ = e⁰/(e⁰+e⁰) = 1/2。若 u₁ = 0、u₂ = δ，则 s₂ = e^δ/(1+e^δ)，离平面越远越确定",
+   "prereqs": [
+    "nn.relu",
+    "nn.softmax"
+   ],
+   "importance": "use",
+   "topic": "神经网络基础",
+   "origin": "material",
+   "sources": [
+    "课件 12-02（简单神经网络分类器） 第 4–7 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "nn.cost",
+   "name": "代价函数：交叉熵损失 + L2 惩罚",
+   "desc": "每个单元的参数 θ⁽ʲ⁾ = [w⁽ʲ⁾; b⁽ʲ⁾]。损失 = 训练数据的负对数似然平均值：(1/N)Σᵢ −log p(yᵢ|xᵢ,θ) = (1/N)Σᵢ −yᵢᵀ log s(o(xᵢ,θ))（one-hot 让求和只剩真实类别那一项），叫 log loss 或交叉熵；最小化它 = 最大化似然。惩罚项 (1/2)Σⱼ w⁽ʲ⁾ᵀw⁽ʲ⁾（只罚权重，不罚偏置）。代价 S(θ, x; λ) = loss + λ·penalty",
+   "prereqs": [
+    "nn.softmax",
+    "prob.cross_entropy",
+    "prob.map_reg"
+   ],
+   "importance": "deep",
+   "topic": "神经网络训练",
+   "origin": "material",
+   "sources": [
+    "课件 12-03（训练简单神经网络） 第 4 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "nn.grad_simple",
+   "name": "简单网络的梯度推导（softmax + ReLU）",
+   "desc": "惩罚项：∂/∂wₐ⁽ʲ⁾ = λwₐ⁽ʲ⁾，对偏置的导数为 0。log softmax：log sᵤ = oᵤ − log Σₖ e^{oₖ}，所以 ∂log sᵤ/∂oᵥ = 𝟙[u = v] − sᵥ；合起来，单个样本的损失对输出 o 的梯度是 s − y（预测概率减 one-hot 标签）。ReLU 单元：∂oⱼ/∂wₐ⁽ʲ⁾ = xₐ·𝟙[oⱼ > 0]，∂oⱼ/∂b⁽ʲ⁾ = 𝟙[oⱼ > 0]（输出为 0 的单元不更新）。按链式法则相乘求和得到参数梯度",
+   "prereqs": [
+    "nn.cost",
+    "nn.relu",
+    "calc.chain_rule",
+    "calc.exp_log",
+    "math.indicator"
+   ],
+   "importance": "deep",
+   "topic": "神经网络训练",
+   "origin": "material",
+   "sources": [
+    "课件 12-03（训练简单神经网络） 第 6–8 页",
+    "Stanford 梯度推导讲义 第 4 页（恒等式 7）"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "nn.sgd",
+   "name": "随机梯度下降与小批量（minibatch）训练",
+   "desc": "目标是找使代价最小的 θ，但全局最小很难找到，只求让损失随时间下降。每次迭代均匀随机抽 M 个样本组成小批量，用它的梯度更新：θ⁽ⁿ⁺¹⁾ = θ⁽ⁿ⁾ − η⁽ⁿ⁾∇θ cost。η⁽ⁿ⁾ 是学习率（步长），随 epoch e(n) 递减，例如 η⁽ⁿ⁾ = 1/(a + b·e(n)) 或 η⁽ⁿ⁾ = η·γ^{−e(n)}（γ > 1）；按 epoch 数停止",
+   "prereqs": [
+    "calc.grad_descent",
+    "nn.cost"
+   ],
+   "importance": "use",
+   "topic": "神经网络训练",
+   "origin": "material",
+   "sources": [
+    "课件 12-03（训练简单神经网络） 第 5、9 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "nn.cv_lambda",
+   "name": "用交叉验证选正则化常数 λ",
+   "desc": "在不同数量级上试 λ（如 0.001、0.01、0.1…）。对每个 λ：反复把数据分成训练集和留出的验证集，在训练集上训练、在验证集上算误差，取这些留出误差的平均；选平均误差最小的 λ，最后用全部数据重新训练",
+   "prereqs": [
+    "nn.cost"
+   ],
+   "importance": "use",
+   "topic": "神经网络训练",
+   "origin": "material",
+   "sources": [
+    "课件 12-03（训练简单神经网络） 第 9 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "nn.init_preproc",
+   "name": "参数初始化与输入标准化",
+   "desc": "初始化：全设为 0 不行（同一层的单元会算出相同的梯度、一直一样）；常用做法是从均值 0、标准差很小（如 0.01）的正态分布随机取。输入预处理：各特征的标准差差别很大时，需要的权重大小也差别很大，一个统一的学习率很难同时照顾好，所以把每个特征标准化成均值 0、标准差 1，也可以结合领域知识处理",
+   "prereqs": [
+    "nn.sgd"
+   ],
+   "importance": "use",
+   "topic": "神经网络训练",
+   "origin": "material",
+   "sources": [
+    "课件 12-05（反向传播） 第 4–5 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "nn.lr_curves",
+   "name": "学习率与训练曲线（loss / accuracy 随 epoch 变化）",
+   "desc": "学习率小：曲线平滑、逐步走向最低点，但更容易停在不够好的地方；学习率大：曲线抖动大，更可能发散。损失下降不一定带来准确率提升。数据通常越多越好，但到一定程度后收益变小",
+   "prereqs": [
+    "nn.sgd"
+   ],
+   "importance": "use",
+   "topic": "神经网络训练",
+   "origin": "material",
+   "sources": [
+    "课件 12-05（反向传播） 第 6–7 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "nn.dropout",
+   "name": "冗余单元与 dropout",
+   "desc": "单元之间可能冗余，在下一层互相抵消。dropout：每一步训练前，随机选一些单元把它们的输出设为 0（输出层的单元不做），迫使网络不依赖个别单元",
+   "prereqs": [
+    "nn.layers"
+   ],
+   "importance": "use",
+   "topic": "神经网络训练",
+   "origin": "material",
+   "sources": [
+    "课件 12-05（反向传播） 第 8 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "nn.dead_relu",
+   "name": "死单元（dead units）",
+   "desc": "一个 ReLU 单元对所有数据都输出 0 时，它的梯度也全是 0，参数再也不会更新，成了死单元。缓解办法：用更小的学习率（避免一步把它推到全 0 的一侧），或者用更多的单元",
+   "prereqs": [
+    "nn.relu",
+    "nn.grad_simple"
+   ],
+   "importance": "use",
+   "topic": "神经网络训练",
+   "origin": "material",
+   "sources": [
+    "课件 12-05（反向传播） 第 8 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "nn.grad_obfuscation",
+   "name": "梯度失真（gradient obfuscation）",
+   "desc": "靠近输出的层参数估得不好时，传回前面各层的梯度也不好；层数越多越严重。缓解：用好的初始值、重新缩放、改变连接结构（如 ResNet 的跳跃连接）",
+   "prereqs": [
+    "nn.backprop"
+   ],
+   "importance": "aware",
+   "topic": "神经网络训练",
+   "origin": "material",
+   "sources": [
+    "课件 12-05（反向传播） 第 9 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "nn.layers",
+   "name": "多层网络的结构与记号",
+   "desc": "输入层、隐藏层、输出层。第 i 层的输入记 u⁽ⁱ⁾、输出记 o⁽ⁱ⁾、参数记 θ⁽ⁱ⁾，o⁽ⁱ⁾ = f(u⁽ⁱ⁾, θ⁽ⁱ⁾)，f 可以是线性 + ReLU、softmax 等；上一层的输出就是下一层的输入：u⁽ⁱ⁺¹⁾ = o⁽ⁱ⁾，u⁽¹⁾ = x。两层网络加 softmax：y = s(o⁽²⁾(o⁽¹⁾(x, θ⁽¹⁾), θ⁽²⁾))，是函数的层层复合",
+   "prereqs": [
+    "nn.unit",
+    "nn.softmax"
+   ],
+   "importance": "use",
+   "topic": "深层网络与反向传播",
+   "origin": "material",
+   "sources": [
+    "课件 12-04（损失与梯度） 第 3–4 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "nn.jacobian",
+   "name": "雅可比矩阵与向量形式的链式法则",
+   "desc": "向量函数 f: ℝⁿ → ℝᵐ 的雅可比矩阵 ∂f/∂x 是 m×n 矩阵，第 i 行第 j 列是 ∂fᵢ/∂xⱼ（行对应输出、列对应输入）；输出是标量时就是 1×n 的梯度行向量。复合函数的导数 = 各层雅可比矩阵按顺序相乘，相邻两项的维度必须首尾对上——这是检查推导对不对的最快办法",
+   "prereqs": [
+    "calc.partial",
+    "calc.chain_rule",
+    "la.matmul"
+   ],
+   "importance": "use",
+   "topic": "深层网络与反向传播",
+   "origin": "material",
+   "sources": [
+    "课件 12-04（损失与梯度） 第 6 页",
+    "Stanford 梯度推导讲义 第 1–2 页",
+    "CS224N 第 3 讲课件 第 14–15 页",
+    "MML 教材 第 155–158 页（书页码 149–152）"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "nn.deep_grad",
+   "name": "深层网络的梯度：从输出往回逐层相乘",
+   "desc": "从输出往回分析：θ⁽²⁾ 的变化 → o⁽²⁾ → s → L；θ⁽¹⁾ 的变化 → o⁽¹⁾ → o⁽²⁾ → s → L。D 层网络：∇θ⁽ⁱ⁾L = ∇o⁽ᴰ⁾L × J_{o⁽ᴰ⁾;u⁽ᴰ⁾} × … × J_{o⁽ⁱ⁺¹⁾;u⁽ⁱ⁺¹⁾} × J_{o⁽ⁱ⁾;θ⁽ⁱ⁾}：先对后面每一层的输入求导，最后对本层参数求导。越靠前的层链越长，而且各层共享前面那一段乘积",
+   "prereqs": [
+    "nn.layers",
+    "nn.jacobian"
+   ],
+   "importance": "deep",
+   "topic": "深层网络与反向传播",
+   "origin": "material",
+   "sources": [
+    "课件 12-04（损失与梯度） 第 5–8 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "nn.backprop",
+   "name": "反向传播算法（前向传播 + 反向传播）",
+   "desc": "前向：u⁽¹⁾ = x，i 从 1 到 D 依次算 u⁽ⁱ⁺¹⁾ = o⁽ⁱ⁾(u⁽ⁱ⁾, θ⁽ⁱ⁾) 并保存。反向：v⁽ᴰ⁾ = ∇o⁽ᴰ⁾L，∇θ⁽ᴰ⁾L = v⁽ᴰ⁾ × J_{o⁽ᴰ⁾;θ⁽ᴰ⁾}；i 从 D−1 到 1：v⁽ⁱ⁾ = v⁽ⁱ⁺¹⁾ × J_{o⁽ⁱ⁺¹⁾;u⁽ⁱ⁺¹⁾}，∇θ⁽ⁱ⁾L = v⁽ⁱ⁾ × J_{o⁽ⁱ⁾;θ⁽ⁱ⁾}。v⁽ⁱ⁾ 把后面各层的乘积存下来复用，不用每层从头乘一遍",
+   "prereqs": [
+    "nn.deep_grad"
+   ],
+   "importance": "deep",
+   "topic": "深层网络与反向传播",
+   "origin": "material",
+   "sources": [
+    "课件 12-05（反向传播） 第 3 页",
+    "课件 12-04（损失与梯度） 第 8 页",
+    "CS224N 第 3 讲课件 第 39、57、77 页",
+    "MML 教材 第 166–167 页（书页码 160–161）"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "cnn.motivation",
+   "name": "为什么图像要用卷积：局部模式与组合",
+   "desc": "把图像按行拼成一维向量会丢掉小的局部模式（边缘、角、主色、纹理）。图像的结构是层层组合的：局部模式 → 小形状 → 更大的物体。任务可以是整图分类，也可以是检测（对图中的局部区域分类）",
+   "prereqs": [
+    "nn.overview"
+   ],
+   "importance": "use",
+   "topic": "卷积运算",
+   "origin": "material",
+   "sources": [
+    "课件 13-01（深度神经网络 II） 第 4–5 页",
+    "课件 13-02（图像卷积） 第 3 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "cnn.conv_op",
+   "name": "卷积运算：卷积核在图像上滑动做加权和",
+   "desc": "图像是矩阵 I（像素 I_{u,v}），卷积核是小矩阵 K（权重 K_{i,j}，下标以中心为 0，如 −1、0、1）。N_{u,v} = Σ_{(i,j)∈K} I_{u+i,v+j}·K_{i,j}，对每个像素都算一次；记作 N = K ⊗ I 或 conv(K, I)。输出的每个像素按核的权重汇总了它周围一小块的信息",
+   "prereqs": [
+    "math.notation"
+   ],
+   "importance": "deep",
+   "topic": "卷积运算",
+   "origin": "material",
+   "sources": [
+    "课件 13-02（图像卷积） 第 5–6 页",
+    "课件 13-01（深度神经网络 II） 第 6 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "cnn.pattern_detect",
+   "name": "用卷积核检测模式（边缘等）",
+   "desc": "卷积核就是一个小模式：图像某处和它相似时，响应就大。例如每行都是 [0.5, 0, −0.5] 的核检测竖直边缘，每列都是 [0.5, 0, −0.5]ᵀ 的核检测水平边缘；还有检测点、角和做滤波的核。三类滤波器：没有系数（如中值滤波）、系数固定（如锐化）、系数可学习（卷积层在反向传播中学出核的权重）",
+   "prereqs": [
+    "cnn.conv_op"
+   ],
+   "importance": "use",
+   "topic": "卷积运算",
+   "origin": "material",
+   "sources": [
+    "课件 13-02（图像卷积） 第 5、7 页",
+    "课件 13-01（深度神经网络 II） 第 6–7 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "cnn.padding",
+   "name": "边界处理：valid 卷积与零填充（padding）",
+   "desc": "核大小 (2k+1)×(2k+1) 时，离边界最近的 k 行、k 列放不下整个核（无效卷积）。valid 卷积：只算放得下的位置，输入 i×j → 输出 (i−2k)×(j−2k)。padding：四周各补 k 圈 0，输入 i×j → 输出仍是 i×j",
+   "prereqs": [
+    "cnn.conv_op"
+   ],
+   "importance": "deep",
+   "topic": "卷积运算",
+   "origin": "material",
+   "sources": [
+    "课件 13-02（图像卷积） 第 8 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "cnn.stride",
+   "name": "步长（stride）：下采样减少冗余",
+   "desc": "每个像素都算卷积，相邻输出高度重复。步长 s 表示核每次移动 s 个像素：步长 1 算每个像素，步长 2 每个方向隔一个算一个。（加 padding 时）输入 i×j → 输出 ⌈i/s⌉×⌈j/s⌉",
+   "prereqs": [
+    "cnn.padding",
+    "math.indicator"
+   ],
+   "importance": "deep",
+   "topic": "卷积运算",
+   "origin": "material",
+   "sources": [
+    "课件 13-02（图像卷积） 第 9 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "cnn.properties",
+   "name": "卷积的性质",
+   "desc": "交换律 A⊗B = B⊗A；结合律 A⊗(B⊗C) = (A⊗B)⊗C；分配律 A⊗(B+C) = A⊗B + A⊗C；线性 A⊗(αB) = α(A⊗B)；平移不变：A⊗S(B) = S(A⊗B)，图像平移后卷积结果跟着平移",
+   "prereqs": [
+    "cnn.conv_op"
+   ],
+   "importance": "aware",
+   "topic": "卷积运算",
+   "origin": "material",
+   "sources": [
+    "课件 13-02（图像卷积） 第 10 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "cnn.conv3d",
+   "name": "多通道（3D）卷积",
+   "desc": "彩色图像有 R、G、B 三个通道，叠成三维数组（张量），每个通道一片。卷积核也是三维的，每个通道一片（k_i×k_j×D）；N_{u,v} 是核覆盖的所有通道像素的加权和，所以输出仍是二维的。解释、性质、padding 和步长都和二维相同",
+   "prereqs": [
+    "cnn.conv_op"
+   ],
+   "importance": "use",
+   "topic": "卷积运算",
+   "origin": "material",
+   "sources": [
+    "课件 13-03（卷积层） 第 3 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "cnn.feature_map",
+   "name": "特征图：L 个卷积核得到 L 个通道",
+   "desc": "输入 x×y×D；用 L 个核，每个 k_i×k_j×D（核的深度等于输入通道数），合起来 k_i×k_j×D×L。每个核得到一张响应 N_l = I ⊗ K_l，叠起来就是特征图 xₙ×yₙ×L，每个模式一片；xₙ、yₙ 由步长和 padding 决定",
+   "prereqs": [
+    "cnn.conv3d",
+    "cnn.stride"
+   ],
+   "importance": "deep",
+   "topic": "卷积神经网络（CNN）",
+   "origin": "material",
+   "sources": [
+    "课件 13-03（卷积层） 第 4 页",
+    "课件 13-01（深度神经网络 II） 第 8 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "cnn.conv_layer",
+   "name": "卷积层：共享参数的线性单元 + ReLU",
+   "desc": "线性单元 u = Σwᵢxᵢ + b 就能实现卷积：权重是核，输入是核覆盖的那块像素；偏置 b 调节要多相似才输出正值（经过 ReLU 后）。同一个核在所有位置共享参数：整层参数是 k_i×k_j×D×L 个权重加 L 个偏置，和图像大小无关。例：640×480×3 输入，20 个 5×5×3 核、步长 2、加 padding → 320×240×20，参数 5·5·3·20 + 20 = 1520 个，再接 ReLU 层。核的权重通过反向传播学习",
+   "prereqs": [
+    "cnn.feature_map",
+    "nn.unit",
+    "nn.relu"
+   ],
+   "importance": "deep",
+   "topic": "卷积神经网络（CNN）",
+   "origin": "material",
+   "sources": [
+    "课件 13-03（卷积层） 第 5–6 页",
+    "课件 13-01（深度神经网络 II） 第 9 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "cnn.pooling",
+   "name": "池化层：最大池化与平均池化",
+   "desc": "相邻像素激活的特征大多相同，池化把一小块（p_x×p_y，步长 s）汇总成一个数：最大池化取最大值，平均池化取平均值；每个通道分别做，输入 xₙ×yₙ×L → 输出 ⌊xₙ/s⌋×⌊yₙ/s⌋×L，通道数不变。没有要学的参数，对小的平移比较稳健。常见顺序：卷积 → ReLU → 池化",
+   "prereqs": [
+    "cnn.feature_map"
+   ],
+   "importance": "deep",
+   "topic": "卷积神经网络（CNN）",
+   "origin": "material",
+   "sources": [
+    "课件 13-03（卷积层） 第 7 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "cnn.receptive_field",
+   "name": "叠加卷积层与感受野",
+   "desc": "感受野：某层一个输出像素能“看到”的原图区域，由前面所有层的核大小和步长决定。例：12×12×1 输入，第 1 层 3×3 核、步长 3 → 4×4，感受野 3×3；第 2 层 3×3 核、步长 2 → 2×2，感受野 9×9。层越深，分辨率由细到粗，学到的是“模式的模式”（更复杂的结构）；池化层的感受野同理（看 patch 大小和步长）。常见设计：第 1 层步长 1、n 个核，后面各层步长 ≥ 2、核数至少翻倍",
+   "prereqs": [
+    "cnn.conv_layer",
+    "cnn.pooling"
+   ],
+   "importance": "deep",
+   "topic": "卷积神经网络（CNN）",
+   "origin": "material",
+   "sources": [
+    "课件 13-04（卷积神经网络） 第 3–4 页",
+    "课件 13-02（图像卷积） 第 4 页",
+    "课件 13-01（深度神经网络 II） 第 9 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "cnn.architecture",
+   "name": "图像分类 CNN 的整体结构",
+   "desc": "输入 x×y×c → 卷积 + ReLU（f 个 Kx×Ky×c 核，步长 1，padding）得 x×y×f → 卷积 + ReLU（2f 个核，步长 2）得 x/2×y/2×2f → 池化（2×2，步长 2）得 x/4×y/4×2f → 展平成一维 → 全连接 + ReLU（M 个单元，M > 类别数）→ 全连接 + softmax，每类一个输出；训练时可加 dropout",
+   "prereqs": [
+    "cnn.receptive_field",
+    "nn.layers",
+    "nn.dropout"
+   ],
+   "importance": "use",
+   "topic": "卷积神经网络（CNN）",
+   "origin": "material",
+   "sources": [
+    "课件 13-04（卷积神经网络） 第 5 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "cnn.training",
+   "name": "CNN 训练要点：数据与图像预处理",
+   "desc": "数据集要大且有代表性；要比较不同网络，就用同一个数据集训练。图像预处理：统一尺寸、归一化、通道、亮度，以及减去每个位置的平均像素 pixel_{i,j} − mean_{i,j}（处理主色调偏重的图像）。GPU 可以并行加速训练",
+   "prereqs": [
+    "cnn.architecture",
+    "nn.init_preproc"
+   ],
+   "importance": "aware",
+   "topic": "卷积神经网络（CNN）",
+   "origin": "material",
+   "sources": [
+    "课件 13-04（卷积神经网络） 第 6 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "cnn.vgg_resnet",
+   "name": "常见架构：VGG16 与 ResNet-18",
+   "desc": "VGG16：一串 3×3 卷积（通道数 64 → 128 → 256 → 512 逐步增加），中间穿插最大池化，最后接全连接层做预测。ResNet-18：加了跳跃连接（skip connection），把前面层的输出直接加到后面，让很深的网络也能训练",
+   "prereqs": [
+    "cnn.architecture",
+    "nn.grad_obfuscation"
+   ],
+   "importance": "aware",
+   "topic": "卷积神经网络（CNN）",
+   "origin": "material",
+   "sources": [
+    "课件 13-04（卷积神经网络） 第 7 页"
+   ],
+   "added": "2026-11-09"
+  },
+  {
+   "id": "nn.two_layer_grad",
+   "name": "手推单隐层网络的全部梯度（ReLU + softmax + 交叉熵）",
+   "desc": "前向：z = Wx + b₁，h = ReLU(z)，θ = Uh + b₂，ŷ = softmax(θ)，J = CE(y, ŷ)。反向：δ₁ = ∂J/∂θ = (ŷ − y)ᵀ；δ₂ = ∂J/∂z = δ₁U ∘ 𝟙[z > 0]。参数梯度：∂J/∂U = δ₁ᵀhᵀ，∂J/∂b₂ = δ₁ᵀ，∂J/∂W = δ₂ᵀxᵀ，∂J/∂b₁ = δ₂ᵀ。每一步都用维度检查：δ₁ 是 1×N_c，U 是 N_c×D_h，δ₂ 是 1×D_h。δ 就是 课件反向传播里的 v⁽ⁱ⁾",
+   "prereqs": [
+    "nn.grad_simple",
+    "nn.backprop",
+    "calc.jacobian_identities"
+   ],
+   "importance": "deep",
+   "topic": "深层网络与反向传播",
+   "origin": "material",
+   "sources": [
+    "Stanford 梯度推导讲义 第 5–7 页",
+    "CS224N 第 3 讲课件 第 37–39 页"
+   ],
+   "added": "2026-11-09"
+  }
+ ]
+}

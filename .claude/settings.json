@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/bin/python learn.py:*)",
+      "Bash(.venv/bin/python tests/simulate.py)",
+      "Bash(open courses/:*)",
+      "Edit(courses/**/analysis.md)"
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": ".venv/bin/python learn.py statusline",
+    "padding": 0
+  }
+}
