@@ -1,4 +1,10 @@
-# study-diag：在 Claude Code 里运行的学习诊断工具
+# study-diag
+
+[中文](#中文) · [English](#english)
+
+## 中文
+
+**在 Claude Code 里运行的学习诊断工具。**
 
 把一门课的材料（PPT、PDF、Markdown、TXT）放进来，study-diag 会：
 
@@ -10,7 +16,7 @@
 
 不需要 API key，也不绑定学科：分工是 Python 脚本（`learn.py`）管状态和决策，Claude 负责读材料、出题、评分和写分析。具体流程写在 `CLAUDE.md` 里。
 
-## 安装
+### 安装
 
 需要 Python 3（在 3.14 上测试过）和 [Claude Code](https://claude.com/claude-code)。
 
@@ -25,7 +31,7 @@ claude
 
 审校 PPTX 时会用 PowerPoint 把它转成 PDF（macOS）；其他功能只依赖 `python-pptx` 和 `pypdf`。
 
-## 使用
+### 使用
 
 可以直接说中文，也可以用斜杠指令。`/sd-guide` 会列出全部指令。
 
@@ -38,7 +44,7 @@ claude
 | 生成档案 | `/sd-report` |
 | 查看状态图 | `/sd-map` |
 
-## 示例：一门机器学习课的知识点图和学习路线
+### 示例：一门机器学习课的知识点图和学习路线
 
 `examples/ml-course/` 是用这个工具处理一门机器学习课得到的结果，不含任何个人作答数据：
 
@@ -55,11 +61,11 @@ claude
 .venv/bin/python learn.py graph merge < examples/ml-course/graph.json
 ```
 
-## 隐私
+### 隐私
 
 学习者设置（`profile.json`）、当前课程（`state.json`）和整个 `courses/` 目录（材料、作答记录、档案、学习日志）都在 `.gitignore` 里，不会被提交。fork 之后用自己的材料和数据也一样。
 
-## 测试
+### 测试
 
 ```bash
 .venv/bin/python tests/simulate.py
@@ -68,6 +74,86 @@ claude
 
 测试在临时目录里运行，不会碰你的数据。
 
-## 许可证
+### 许可证
+
+MIT
+
+---
+
+## English
+
+**A learning-diagnosis tool that runs inside Claude Code.**
+
+> **Language note:** the tool talks to the learner in Chinese, and its instructions (`CLAUDE.md`), slash commands, generated reports and example files are all in Chinese.
+
+Drop in the materials for a course (PPTX, PDF, Markdown, TXT) and study-diag will:
+
+1. **Break the course into knowledge points**: extract knowledge points and their prerequisites from the materials into a knowledge graph.
+2. **Run an adaptive diagnosis**: one question at a time, in three modes: closed-book, open-book, and AI collaboration (find the planted errors). Which point to test next, which points can be inferred and skipped, and when to stop are all decided by the script, not improvised by the AI.
+3. **Write a learner profile**: a Markdown report with root-cause gap analysis, recommended study depth per topic, how the learner has changed over time, and a learning route written for an AI study tool. Upload it to NotebookLM or a similar tool so it teaches to where you actually are.
+4. **Quiz by section and schedule reviews**: test only the steps of the route you have covered so far, with spaced-repetition reviews.
+5. **Review the materials** (optional): check slides and textbooks page by page for typos, dimension mismatches and notation conflicts, and produce an errata and notation sheet.
+
+No API key needed, and nothing subject-specific is hard-coded. The Python script (`learn.py`) owns all state and decisions; Claude reads the materials, writes the questions, grades the answers and writes the analysis. The full workflow is in `CLAUDE.md`.
+
+### Install
+
+Requires Python 3 (tested on 3.14) and [Claude Code](https://claude.com/claude-code).
+
+```bash
+git clone https://github.com/404notfoundaccessdenied/study-diag.git
+cd study-diag
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+claude
+```
+
+Start Claude Code from the project root so it picks up `CLAUDE.md` and the slash commands in `.claude/commands/`. For Codex, the equivalent instructions are in `AGENTS.md` and `.agents/skills/`.
+
+Material review converts PPTX to PDF through PowerPoint (macOS). Everything else only needs `python-pptx` and `pypdf`.
+
+### Usage
+
+Give instructions in plain Chinese or use the slash commands. `/sd-guide` lists them all.
+
+| Step | Command |
+|---|---|
+| Set up the learner profile (background, strengths and weaknesses, preferences, goal) | `/sd-setup` |
+| Create a course, then put its materials in the `materials/` folder it returns | `/sd-course <name>` |
+| Extract knowledge points | `/sd-import` |
+| Diagnose / quiz / quiz a range of steps | `/sd-diag`, `/sd-quiz`, `/sd-quiz <steps>` |
+| Generate the learner profile | `/sd-report` |
+| Open the status graph | `/sd-map` |
+
+### Example: knowledge graph and learning routes for a machine learning course
+
+`examples/ml-course/` is what the tool produced for one machine learning course, with no personal answer data:
+
+- `graph.json`: 108 knowledge points with prerequisites, covering NumPy, linear algebra, high-dimensional data and covariance, PCA, SVD and low-rank approximation, NIPALS, PCoA, CCA, Bayesian statistics and MAP, neural networks, backpropagation, and CNNs. Each point cites the material and page it comes from.
+- `路线_神经网络与CNN.md`: neural networks and CNNs (weeks 12–13), 14 steps.
+- `路线_PCA与SVD.md`: high-dimensional data, PCA and SVD (weeks 6–7), 15 steps.
+
+**The course materials themselves are not in this repository** (the slides and textbooks belong to their authors). The knowledge-point descriptions are written from scratch; the page numbers only point back to the originals.
+
+To use the example graph as the starting point for your own course:
+
+```bash
+.venv/bin/python learn.py course new "ML"
+.venv/bin/python learn.py graph merge < examples/ml-course/graph.json
+```
+
+### Privacy
+
+The learner profile (`profile.json`), the current course (`state.json`) and the whole `courses/` folder (materials, answer history, profiles, learning logs) are in `.gitignore` and never committed. The same holds when you fork it and use your own materials.
+
+### Tests
+
+```bash
+.venv/bin/python tests/simulate.py
+.venv/bin/python tests/review_test.py
+```
+
+The tests run in a temporary folder and never touch your data.
+
+### License
 
 MIT
